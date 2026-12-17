@@ -17,4 +17,35 @@ VALUES
 (10, 'vamsi', 'data_science', 81),
 (11, 'meena', 'computer_science', 99);
 
-SELECT * FROM college; 
+SELECT * FROM college;
+
+SELECT id, marks FROM college;
+
+SELECT marks FROM college
+WHERE marks < 100;
+
+SELECT * FROM college
+WHERE marks > 96 AND student_name = 'sahu';
+
+SELECT * FROM college
+WHERE marks = 95 OR marks = 96;
+
+SELECT * FROM college
+WHERE marks = 95 AND id = 1;
+
+SELECT * FROM college
+WHERE NOT id = 2;
+
+SELECT * FROM college
+WHERE student_name LIKE 's%';
+
+SELECT * FROM college
+WHERE id IN (1, 2, 3);
+
+SELECT * FROM college
+WHERE marks BETWEEN 90 AND 100;
+
+SELECT * FROM college
+WHERE marks IS NULL;
+
+PRAGMA table_info(college);
