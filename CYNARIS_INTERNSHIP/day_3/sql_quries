@@ -1,0 +1,91 @@
+CREATE TABLE IF NOT EXISTS sales (
+    sale_id INTEGER PRIMARY KEY,
+    customer_name VARCHAR(100),
+    category VARCHAR(50),
+    product VARCHAR(100),
+    amount DECIMAL(10,2),
+    city VARCHAR(50),
+    quantity INTEGER,
+    discount DECIMAL(5,2),
+    phone VARCHAR(15)
+);
+
+SELECT name
+FROM sqlite_master
+WHERE type = 'table';
+
+PRAGMA table_info(sales);
+
+SELECT * FROM sales;
+
+INSERT OR IGNORE INTO sales
+(sale_id, customer_name, product, category, amount, city, quantity, discount, phone)
+VALUES
+(11, 'Harsh Sanchaniya', 'Laptop', 'Electronics', 5500, 'Bangalore', 1, 5, '9876543215');
+
+INSERT OR IGNORE INTO sales
+(sale_id, customer_name, product, category, amount, city, quantity, discount, phone)
+VALUES
+(12, 'sahu', 'Laptop', 'Electronics', 4500, 'Bangalore', 1, 5, '8516543215');
+
+SELECT *
+FROM sales; 
+
+
+SELECT COUNT(*) AS total_sales
+FROM sales;
+
+SELECT SUM(amount) AS total_revenue
+FROM sales;
+
+SELECT AVG(amount) AS average_sales
+FROM sales;
+
+SELECT MAX(amount) AS highest_sale
+FROM sales;
+
+SELECT MIN(amount) AS lowest_sale
+FROM sales;
+
+SELECT SUM(quantity) AS total_quantity
+FROM sales;
+
+SELECT COUNT(DISTINCT customer_name) AS total_customers
+FROM sales;
+
+SELECT AVG(discount) AS average_discount
+FROM sales;
+
+
+SELECT city AS region,
+       COUNT(*) AS total_sales,
+       SUM(amount) AS total_revenue
+FROM sales
+GROUP BY city;
+
+SELECT category,
+       COUNT(*) AS total_sales,
+       SUM(amount) AS total_revenue
+FROM sales
+GROUP BY category;
+
+ALTER TABLE sales ADD COLUMN sale_date DATE;
+
+SELECT strftime('%Y-%m', sale_date) AS month,
+       COUNT(*) AS total_sales,
+       SUM(amount) AS total_revenue
+FROM sales
+WHERE sale_date IS NOT NULL
+GROUP BY strftime('%Y-%m', sale_date)
+ORDER BY month;
+
+
+SELECT sale_id,
+       customer_name,
+       category,
+       amount,
+       SUM(amount) OVER (
+           PARTITION BY category
+       ) AS category_total
+FROM sales;
+
