@@ -1,0 +1,62 @@
+SELECT
+    sale_id,
+    customer_name,
+    product,
+    amount,
+    city
+FROM sales
+WHERE amount > (
+    SELECT AVG(amount)
+    FROM sales
+);
+
+SELECT
+    s1.sale_id,
+    s1.customer_name,
+    s1.city AS region,
+    s1.product,
+    s1.amount
+FROM sales s1
+WHERE s1.amount = (
+    SELECT MAX(s2.amount)
+    FROM sales s2
+    WHERE s2.city = s1.city
+);
+
+WITH average_sales AS (
+    SELECT AVG(amount) AS avg_amount
+    FROM sales
+)
+SELECT
+    sale_id,
+    customer_name,
+    product,
+    amount,
+    city
+FROM sales
+WHERE amount > (
+    SELECT avg_amount
+    FROM average_sales
+);
+
+WITH city_sales AS (
+    SELECT
+        city,
+        COUNT(*) AS total_sales,
+        SUM(amount) AS total_revenue
+    FROM sales
+    GROUP BY city
+),
+high_revenue_cities AS (
+    SELECT
+        city,
+        total_sales,
+        total_revenue
+    FROM city_sales
+    WHERE total_revenue > 5000
+)
+SELECT *
+FROM high_revenue_cities
+ORDER BY total_revenue DESC;
+
+
